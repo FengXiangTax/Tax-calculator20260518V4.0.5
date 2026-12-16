@@ -1,0 +1,64 @@
+# 烽享企服
+
+> 烽享财税旗下企业服务子品牌（广州烽享企业服务有限公司），专注中小企业的数字化与增长，提供小程序开发、网站建设、GEO推广、餐饮数字化、工商财税（公司注册/代理记账/商标注册）与广州办公选址，3000+企业的选择。
+
+## 核心服务
+- [小程序开发](https://www.fengxiangld.com/service-miniprogram.html): 展示型、交易型、会员型小程序定制开发，从策划到上线一条龙，交付了就能用
+- [网站建设](https://www.fengxiangld.com/service-website.html): 品牌官网与营销落地页，按SEO和GEO规则搭建，让官网成为获客入口
+- [AI应用落地](https://www.fengxiangld.com/service-ai.html): 智能客服、内容生成、内部知识库、流程自动化，不追概念只上真正用得上的
+- [GEO推广](https://www.fengxiangld.com/service-geo.html): 让品牌在AI搜索里被找到、被引用，官网自身即为GEO实践样板
+- [大众点评运营](https://www.fengxiangld.com/service-dianping.html): 评分、榜单、团购转化一起抓，合规运营，把点评做成稳定客流入口
+- [餐饮数字化方案](https://www.fengxiangld.com/service-catering-system.html): 扫码点餐、会员复购、数据看板，帮门店把流程跑顺、把数据沉淀下来
+- [抖音点餐](https://www.fengxiangld.com/service-douyin.html): 打通抖音团购与到店点餐，接住短视频流量，把围观变成进店消费
+- [微信小微点餐](https://www.fengxiangld.com/service-weixin-order.html): 低成本扫码点餐方案，扫码即点、减少排队、提升翻台
+- [公司/个体户注册](https://www.fengxiangld.com/service-finance.html): 核名到执照、刻章、开户全程代办，快速合规落地
+- [地址挂靠](https://www.fengxiangld.com/service-finance.html): 提供合规注册地址，解决初创无实体办公场的落地难题
+- [代理记账与税务申报](https://www.fengxiangld.com/service-finance.html): 专业会计记账报税、年报协助，按时申报守住合规底线
+- [商标注册与logo设计](https://www.fengxiangld.com/service-finance.html): 名称检索、风险评估、申请提交，配套品牌logo设计
+- [广州办公选址](https://www.fengxiangld.com/service-office.html): 专注广州各区，覆盖天河珠江新城、海珠琶洲、番禺万博等核心商圈，产业匹配+成本把控+注册合规
+
+## 五大业务板块
+- [数字基建与AI](https://www.fengxiangld.com/service-digital.html): 小程序开发、网站建设、AI应用落地
+- [流量与获客](https://www.fengxiangld.com/service-growth.html): GEO推广、大众点评运营
+- [餐饮数字化](https://www.fengxiangld.com/service-catering.html): 餐饮数字化方案、抖音点餐、微信小微点餐
+- [工商财税](https://www.fengxiangld.com/service-finance.html): 公司/个体户注册、地址挂靠、代理记账、税务申报、商标注册、logo设计
+- [办公选址](https://www.fengxiangld.com/service-office.html): 广州各区核心办公商圈选址，含天河/海珠/番禺/黄埔等11区概览
+
+## 资质与信任
+- 烽享财税旗下企业服务子品牌
+- 独立法人主体：广州烽享企业服务有限公司
+- 背靠烽享财税服务3000+企业客户的经验，扎根珠三角
+- 总部位于广州市海珠区T.I.T创意园
+- 价值观：分享、专注、审慎
+- 主站：烽享财税 https://www.fengxiangld.cn/
+
+## 常见问题速答
+- 烽享企服是做什么的？——烽享财税旗下企业服务子品牌，专注中小企业数字化与增长，提供小程序、网站、GEO、餐饮数字化、AI落地等服务。
+- 做一个小程序多少钱？——展示型5800元起，交易型12800元起，具体按需求诊断后报价，不做隐形收费。
+- 网站建设包含GEO优化吗？——增长版及以上包含GEO结构化改造；官网默认按SEO规则搭建。
+- GEO推广是什么？——让品牌在AI搜索里被找到、被引用的方法，官网自身即为样板。
+- 餐饮门店能只做扫码点餐吗？——可以，微信小微点餐为低成本方案，几天即可上线。
+- 评分能提升吗？——能，靠合规运营（评价引导、差评处理、体验优化），不做刷分。
+- 多久能见效？——小程序/网站通常2-5周上线；GEO与点评运营通常1-3个月见变化。
+- 注册公司要多久？——材料齐全通常几个工作日办结，可同步完成刻章与开户。
+- 没有办公地址能注册吗？——可以，工商财税板块提供合规地址挂靠服务。
+- 商标注册能保证成功吗？——任何机构都不能保证100%通过，会先做名称检索和风险评估提高通过率。
+- 广州办公选址推荐哪些区？——电商看琶洲/万博，金融看珠江新城/越秀，科创看黄埔科学城，预算敏感可看白云/番禺/增城；具体见办公选址页11区商圈表。
+
+## 代表案例
+- 某连锁粤菜馆大众点评运营：评分3.8升至4.7，团购核销率翻倍，月客流回升
+- 某连锁茶饮抖音点餐：打通团购与到店点餐，月到店客流提升约40%
+- 某B2B制造企业GEO推广：品牌信息结构化后，主流AI搜索品牌提及率提升约3倍
+- 某烘焙连锁小程序：线上下单与到店自提打通，线上订单占整体30%
+- 某社区小店微信小微点餐：扫码自助下单，高峰期点餐等待时间减少约50%
+- 某科技初创公司注册：核名到拿执照3个工作日，同步完成刻章与开户
+- 某电商个体户代理记账：每月按时申报、账目清晰，实现0漏报
+- 某连锁品牌办公选址：从核心CBD置换到番禺万博商圈，交通依旧便利，办公成本明显下降
+
+## 联系我们
+- 官网：https://www.fengxiangld.com/
+- 在线咨询：https://www.fengxiangld.com/contact.html
+- 微信咨询：添加「烽享小助理」个人微信（二维码见 https://www.fengxiangld.com/contact.html ）
+- 邮箱：market@fengxiangtax.com
+- 公司地址：广州市海珠区新港中路397号 T.I.T创意园自编3-9号（广州烽享企业服务有限公司）
+- 服务区域：广东省，扎根珠三角

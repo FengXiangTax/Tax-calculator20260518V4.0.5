@@ -1,1257 +1,419 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- 1. 网页标签标题栏LOGO -->
-    <link rel="icon" href="images/biaoqianlogo.png" type="image/png">
-    
-    <!-- 2. 微信分享配置 -->
-    <meta property="og:site_name" content="烽享财税">
-    <meta property="og:title" content="连续劳务个税计算器（2025个税新规版）- 烽享财税">
-    <meta property="og:description" content="专业计算连续劳务报酬个人所得税，基于2025年最新个税政策预测，一站式企业财税服务平台">
-    
-    <!-- 微信分享图片配置 -->
-    <!-- ⚠️ 重要：需要将 YOUR_USERNAME 替换为你的GitHub用户名 -->
-    <meta property="og:image" content="https://www.fengxiangld.com.github.io/images/gzh1logo.png">
-    <meta property="og:image:url" content="https://www.fengxiangld.com.github.io/images/gzh1logo.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="200">
-    <meta property="og:image:height" content="200">
-    <meta property="og:image:alt" content="烽享财税Logo">
-    
-    <meta property="og:url" content="https://www.fengxiangld.com.github.io">
-    <meta property="og:type" content="website">
-    
-    <!-- 微信专用标签 -->
-    <meta itemprop="name" content="连续劳务个税计算器（2025个税新规版）">
-    <meta itemprop="description" content="专业计算连续劳务报酬个人所得税，基于2025年最新个税政策预测">
-    <meta itemprop="image" content="https://www.fengxiangld.com.github.io/images/gzh1logo.png">
-    
-    <title>连续劳务个税计算器（2025个税新规版）- 烽享财税</title>
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
-            margin: 0;
-            padding: 15px;
-            color: #333;
-            line-height: 1.6;
-            -webkit-text-size-adjust: 100%;
-        }
-        
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            width: 100%;
-            position: relative;
-        }
-        
-        .share-hint {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 6px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            color: #666;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            z-index: 100;
-        }
-        
-        .share-hint::after {
-            content: "↗";
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            padding: 20px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #fff9e6 0%, #fff0b3 100%);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        header::before {
-            content: "";
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 150px;
-            height: 150px;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23facc15" opacity="0.2" d="M50,10 L90,50 L50,90 L10,50 Z"/><circle cx="50" cy="50" r="30" fill="%23facc15" opacity="0.2"/><rect x="40" y="40" width="20" height="20" fill="%23facc15" opacity="0.3"/></svg>');
-            background-size: contain;
-            background-repeat: no-repeat;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 1;
-        }
-        
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-        
-        .logo-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .logo-text .chinese {
-            font-size: 18px;
-            font-weight: 800;
-            color: #1a1a1a;
-            line-height: 1.2;
-        }
-        
-        .logo-text .english {
-            font-size: 12px;
-            color: #666;
-            letter-spacing: 0.5px;
-        }
-        
-        h1 {
-            font-size: 20px;
-            color: #ff6b00;
-            margin: 0;
-            font-weight: 800;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-            z-index: 1;
-            line-height: 1.3;
-        }
-        
-        .panel {
-            background: #fff;
-            padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            width: 100%;
-            overflow: hidden;
-        }
-        
-        .panel:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        }
-        
-        .tax-info-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #facc15;
-            font-size: 14px;
-            cursor: pointer;
-            margin-bottom: 15px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            background: rgba(250, 204, 21, 0.1);
-            transition: all 0.3s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        .tax-info-link:hover {
-            background: rgba(250, 204, 21, 0.2);
-            transform: translateY(-1px);
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #444;
-            font-size: 15px;
-        }
-        
-        .input-with-unit {
-            position: relative;
-            max-width: 300px;
-        }
-        
-        .input-with-unit input {
-            padding: 14px 40px 14px 16px;
-            border-radius: 10px;
-            border: 1px solid #ddd;
-            width: 100%;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            -webkit-appearance: none;
-        }
-        
-        .input-with-unit .unit {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #666;
-            font-size: 14px;
-        }
-        
-        input:focus {
-            border-color: #facc15;
-            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
-            outline: none;
-        }
-        
-        .months-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-top: 10px;
-        }
-        
-        .month {
-            padding: 14px 8px;
-            border: 1px solid #e0e0e0;
-            border-radius: 10px;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            font-size: 14px;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        .month:hover {
-            background: #f8f8f8;
-        }
-        
-        .month.active {
-            background: #facc15;
-            color: #000;
-            font-weight: 600;
-            border-color: #facc15;
-            box-shadow: 0 2px 6px rgba(250, 204, 21, 0.3);
-        }
-        
-        .month.current-month {
-            border: 2px solid #ff6b00;
-        }
-        
-        .actions {
-            margin-top: 25px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 14px 20px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            background: #f0f0f0;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 15px;
-            flex: 1;
-            min-width: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .btn.primary {
-            background: #facc15;
-            color: #000;
-            font-weight: 600;
-        }
-        
-        .btn.primary:hover {
-            background: #f8c000;
-            box-shadow: 0 3px 8px rgba(250, 204, 21, 0.4);
-        }
-        
-        .note {
-            font-size: 12px;
-            color: #888;
-            margin-top: 15px;
-            line-height: 1.5;
-            text-align: center;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            font-size: 13px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-            border-radius: 10px;
-            overflow: hidden;
-            table-layout: fixed;
-        }
-        
-        th, td {
-            border: 1px solid #eaeaea;
-            padding: 10px 6px;
-            text-align: center;
-            word-wrap: break-word;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        thead {
-            background: #f8f9fa;
-        }
-        
-        th {
-            font-weight: 600;
-            color: #444;
-            font-size: 12px;
-            padding: 12px 6px;
-        }
-        
-        tfoot {
-            background: #f8f9fa;
-            font-weight: 600;
-        }
-        
-        tbody tr:nth-child(even) {
-            background: #fafafa;
-        }
-        
-        tbody tr.highlight {
-            background: #fff9e6 !important;
-        }
-        
-        tbody tr.has-income {
-            background: #fff9e6 !important;
-        }
-        
-        tbody tr:hover {
-            background: #f0f7ff;
-        }
-        
-        footer {
-            margin-top: 30px;
-            text-align: center;
-            font-size: 12px;
-            color: #777;
-            padding: 15px 0;
-        }
-        
-        /* 备案信息样式 */
-        .beian-info {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            font-size: 12px;
-            color: #666;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .beian-links {
-            display: flex;
-            flex-wrap: wrap;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            margin-top: 10px;
-        }
-        
-        .beian-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #666;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            line-height: 1.4;
-        }
-        
-        .beian-item:hover {
-            color: #facc15;
-        }
-        
-        .beian-icon {
-            width: 16px;
-            height: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .beian-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        
-        .copyright {
-            margin-top: 10px;
-            color: #999;
-        }
-        
-        .company-slogan {
-            font-size: 14px;
-            color: #facc15;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        
-        /* 弹窗样式 */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.3s;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .modal-content {
-            background-color: #fff;
-            margin: 10% auto;
-            padding: 20px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 600px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: slideIn 0.3s;
-            position: relative;
-            box-sizing: border-box;
-        }
-        
-        @keyframes slideIn {
-            from { transform: translateY(-30px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .modal-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-        
-        .close-btn {
-            font-size: 24px;
-            font-weight: bold;
-            cursor: pointer;
-            color: #888;
-            transition: color 0.3s;
-            padding: 5px;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        .close-btn:hover {
-            color: #333;
-        }
-        
-        .modal-body {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-        
-        .modal-body h4 {
-            margin: 15px 0 8px;
-            color: #1a1a1a;
-            font-size: 16px;
-        }
-        
-        .modal-body h5 {
-            margin: 12px 0 6px;
-            color: #333;
-            font-size: 14px;
-        }
-        
-        .modal-body p, .modal-body ul {
-            margin-bottom: 12px;
-            line-height: 1.6;
-            font-size: 14px;
-        }
-        
-        .modal-body ul {
-            padding-left: 18px;
-        }
-        
-        .modal-body li {
-            margin-bottom: 6px;
-            font-size: 14px;
-        }
-        
-        .modal-table {
-            width: 100%;
-            margin: 12px 0;
-            border-collapse: collapse;
-            font-size: 12px;
-            table-layout: fixed;
-        }
-        
-        .modal-table th, .modal-table td {
-            border: 1px solid #e0e0e0;
-            padding: 8px 4px;
-            text-align: center;
-            word-wrap: break-word;
-        }
-        
-        .modal-table thead {
-            background: #f8f9fa;
-        }
-        
-        /* 月份收入输入弹窗样式 */
-        .month-inputs {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 15px;
-        }
-        
-        .month-input {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .month-input label {
-            margin-bottom: 5px;
-            font-size: 13px;
-            font-weight: 500;
-        }
-        
-        .month-input .input-with-unit {
-            max-width: 100%;
-        }
-        
-        .month-input input {
-            font-size: 15px;
-            padding: 12px 40px 12px 12px;
-        }
-        
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        
-        /* 计税依据说明样式 */
-        .tax-basis {
-            margin-top: 15px;
-            padding: 12px;
-            background: #f9f9f9;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #666;
-        }
-        
-        .tax-reference {
-            margin-top: 10px;
-            font-size: 12px;
-            color: #facc15;
-            font-weight: 700;
-            text-align: center;
-        }
-        
-        /* 响应式调整 */
-        @media (max-width: 768px) {
-            body {
-                padding: 12px;
-            }
-            
-            .container {
-                padding: 0;
-            }
-            
-            .share-hint {
-                top: 5px;
-                right: 5px;
-                font-size: 10px;
-                padding: 4px 8px;
-            }
-            
-            header {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                gap: 12px;
-                padding: 18px;
-            }
-            
-            h1 {
-                font-size: 18px;
-                text-align: center;
-            }
-            
-            .panel {
-                padding: 18px;
-                margin-bottom: 18px;
-            }
-            
-            .months-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-            
-            .month {
-                padding: 12px 6px;
-                font-size: 13px;
-            }
-            
-            .actions {
-                flex-direction: column;
-                gap: 8px;
-            }
-            
-            .btn {
-                width: 100%;
-                padding: 16px 20px;
-            }
-            
-            table {
-                font-size: 12px;
-            }
-            
-            th, td {
-                padding: 8px 4px;
-                font-size: 11px;
-            }
-            
-            .modal-content {
-                margin: 5% auto;
-                padding: 18px;
-            }
-            
-            .month-inputs {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            body {
-                padding: 10px;
-            }
-            
-            header {
-                padding: 15px;
-                margin-bottom: 20px;
-            }
-            
-            h1 {
-                font-size: 16px;
-            }
-            
-            .logo-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 16px;
-            }
-            
-            .logo-text .chinese {
-                font-size: 16px;
-            }
-            
-            .logo-text .english {
-                font-size: 11px;
-            }
-            
-            .panel {
-                padding: 15px;
-            }
-            
-            .months-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .month {
-                padding: 10px 4px;
-                font-size: 12px;
-            }
-            
-            table {
-                font-size: 11px;
-            }
-            
-            th, td {
-                padding: 6px 3px;
-                font-size: 10px;
-            }
-            
-            /* 针对小屏手机的表格优化 */
-            @media (max-width: 360px) {
-                .months-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-                
-                table {
-                    font-size: 10px;
-                }
-                
-                th, td {
-                    padding: 5px 2px;
-                    font-size: 9px;
-                }
-            }
-        }
-        
-        /* 防止iOS缩放 */
-        input[type="number"] {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        
-        /* 优化触摸体验 */
-        @media (hover: none) and (pointer: coarse) {
-            .btn:hover, .month:hover, .tax-info-link:hover {
-                transform: none;
-            }
-            
-            .btn:active, .month:active, .tax-info-link:active {
-                transform: scale(0.98);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烽享企服 — 中小企业的数字化增长伙伴</title>
+<meta name="description" content="烽享企服是烽享财税旗下企业服务子品牌，提供小程序开发、网站建设、GEO推广、餐饮数字化、工商财税（公司注册/记账/商标）与广州办公选址，3000+企业的选择。">
+<meta name="keywords" content="烽享企服,小程序开发,网站建设,GEO推广,餐饮数字化,工商财税,公司注册,代理记账,商标注册,广州办公选址">
+<link rel="icon" href="images/biaoqianlogo.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "烽享企服",
+  "description": "烽享财税旗下企业服务子品牌，专注小程序开发、网站建设、GEO推广、餐饮数字化、工商财税与广州办公选址。",
+  "url": "https://www.fengxiangld.com/",
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "烽享财税",
+    "url": "https://www.fengxiangld.cn/"
+  },
+  "knowsAbout": ["小程序开发","网站建设","GEO推广","餐饮数字化","大众点评运营","抖音点餐","微信小微点餐","AI应用落地","公司注册","个体户注册","地址挂靠","代理记账","税务申报","商标注册","logo设计","广州办公选址"]
+}
+</script>
 </head>
 <body>
-    <div class="container">
-        <div class="share-hint">点击上方···分享</div>
-        
-        <header>
-            <div class="logo">
-                <div class="logo-icon">
-                    <img src="images/fengxiangtaxlogo.png" alt="烽享财税">
-                </div>
-                <div class="logo-text">
-                    <div class="chinese">烽享财税</div>
-                    <div class="english">FengXiangTax</div>
-                </div>
-            </div>
-            <h1>连续劳务个税计算器（2025个税新规版）</h1>
-        </header>
 
-        <section class="panel">
-            <div class="tax-info-link" onclick="openTaxInfo()">
-                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="#facc15" stroke-width="1.5"/>
-                    <path d="M8 11V8" stroke="#facc15" stroke-width="1.5" stroke-linecap="round"/>
-                    <circle cx="8" cy="5.5" r="0.5" fill="#facc15"/>
-                </svg>
-                点我查看计税依据
-            </div>
+<!-- SVG 图标库 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mini" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 5h4M11 19h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="11" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 8.5h19M6 6.2h.01M8.5 6.2h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-geo" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 11h6M11 8v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-dp" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 006 0V3M7 3v18M17 3c-2 2-2 6 0 8v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-douyin" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 11-3.5-3.5c.5 0 1 .1 1.4.3V7.2A7 7 0 1021 14v-2.5c-1.5 1-3.5 1.5-7 1.5z" fill="currentColor"/></symbol>
+  <symbol id="i-wechat" viewBox="0 0 24 24"><path d="M9 4C5.1 4 2 6.6 2 9.9c0 1.9 1.1 3.6 2.8 4.7L4 17l2.7-1.4c.7.2 1.5.3 2.3.3h.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 15c0-2.8-2.7-5-6-5s-6 2.2-6 5 2.7 5 6 5c.8 0 1.5-.1 2.2-.3L21 21l-.6-2.2c1-1 1.6-2.3 1.6-3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M3 11l4-4 3 2 2-1 4 4 5-2M7 9l-4 6 4 3 4-4M12 8l5 5-3 4-4-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-license" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10h6M7 13h10M7 16h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17.5" cy="9.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M11 20V4M16 20v-7M21 20v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-13a7 7 0 10-14 0c0 6.5 7 13 7 13z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
 
-            <div class="input-group">
-                <label for="defaultIncome">灵活就业者收入（元）</label>
-                <div class="input-with-unit">
-                    <input id="defaultIncome" type="number" value="10000" min="0" placeholder="请输入灵活就业者收入金额" />
-                    <span class="unit">元</span>
-                </div>
-            </div>
-
-            <div class="input-group">
-                <label>请选择月份</label>
-                <div class="months-grid" id="monthsGrid"></div>
-            </div>
-
-            <div class="actions">
-                <button class="btn primary" onclick="startCalc()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 15L15 12L10 9V15Z" fill="currentColor"/>
-                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
-                    </svg>
-                    开始计算
-                </button>
-                <button class="btn" onclick="clearAll()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
-                    </svg>
-                    清空
-                </button>
-                <button class="btn" onclick="selectAll()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z" fill="currentColor"/>
-                    </svg>
-                    全部选中
-                </button>
-                <button class="btn primary" onclick="openMonthInputModal()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z" fill="currentColor"/>
-                    </svg>
-                    月金额不同点我计算
-                </button>
-            </div>
-        </section>
-
-        <section class="panel" id="resultPanel" style="display:none">
-            <h3 style="margin-bottom: 15px; text-align: center;">计算结果</h3>
-            <table id="resultTable">
-                <thead>
-                    <tr>
-                        <th style="width: 20%;">月份</th>
-                        <th style="width: 20%;">税前</th>
-                        <th style="width: 20%;">应预扣</th>
-                        <th style="width: 20%;">税后</th>
-                        <th style="width: 20%;">税负</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-                <tfoot>
-                    <tr>
-                        <td>总计</td>
-                        <td id="totalPre">0</td>
-                        <td id="totalTax">0</td>
-                        <td id="totalAfter">0</td>
-                        <td id="totalRate">0</td>
-                    </tr>
-                </tfoot>
-            </table>
-            <div class="note">计算结果仅供参考，具体以个人实际情况及税局相关文件为准。</div>
-        </section>
-
-        <div class="beian-info">
-            <div class="company-slogan">烽享财税 —— 一站式企业财税综合服务平台</div> 
-              <!-- 新增：烽享财税官网，红色加粗超链接网址 -->
-            <div class="website-link">
-                <a href="https://www.fengxiangld.cn" target="_blank" rel="noopener noreferrer">www.fengxiangld.cn</a>
-            </div>
-            <div class="beian-links">
-                <!-- 公安备案号（无链接，带图标） -->
-                <div class="beian-item" style="cursor: default;">
-                    <div class="beian-icon">
-                        <img src="images/beian.png" alt="公安备案图标">
-                    </div>
-                    粤公网安备 44010602011937号
-                </div>
-                
-                <!-- ICP备案号（带工信部链接） -->
-                <a href="https://beian.miit.gov.cn/" target="_blank" class="beian-item">
-                    粤ICP备2024339069号-5
-                </a>
-            </div>
-            
-            <div class="copyright">
-                烽享财税 版权所有 Copyright © 2023 FengXiangTax.All Rights Reserved
-            </div>
+<!-- Header -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="images/logo-horizontal.png" alt="烽享企服" class="brand-logo" width="147" height="44">
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="active">首页</a>
+      <div class="nav-item">
+        <a href="#services">主营业务 <span class="caret">▼</span></a>
+        <div class="dropdown">
+          <a href="service-digital.html"><b>数字基建与 AI</b><span>小程序 · 网站 · AI落地</span></a>
+          <a href="service-growth.html"><b>流量与获客</b><span>GEO推广 · 大众点评</span></a>
+          <a href="service-catering.html"><b>餐饮数字化</b><span>点餐系统 · 门店增长</span></a>
+          <a href="service-finance.html"><b>工商财税</b><span>注册 · 记账 · 商标</span></a>
+          <a href="service-office.html"><b>办公选址</b><span>广州各区核心地址</span></a>
+          <a href="services.html"><b>全部服务</b><span>5 大板块一站式</span></a>
         </div>
+      </div>
+      <a href="#cases">客户案例</a>
+      <a href="#difference">为什么选我们</a>
+      <a href="#process">合作流程</a>
+      <a href="#quote">报价咨询</a>
+    </nav>
+    <a href="#quote" class="btn btn-primary header-cta">免费获取方案</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开菜单"><span></span></button>
+  </div>
+</header>
 
-        <div id="taxInfoModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title">计税依据说明</div>
-                    <span class="close-btn" onclick="closeTaxInfo()">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <h4>2025年劳务报酬个税计算规则</h4>
-                    <p>根据《个人所得税法》及相关规定，连续劳务报酬个人所得税计算规则如下：</p>
-                    
-                    <h5>1. 计算公式</h5>
-                    <p>累计预扣预缴应纳税所得额 = 累计收入 - 累计减除费用 - 累计专项扣除 - 累计专项附加扣除 - 累计依法确定的其他扣除</p>
-                    
-                    <h5>2. 费用扣除标准</h5>
-                    <ul>
-                        <li>劳务报酬收入减除20%的费用</li>
-                        <li>每月基本减除费用：5,000元</li>
-                    </ul>
-                    
-                    <h5>3. 税率表（年度累计）</h5>
-                    <table class="modal-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 15%;">级数</th>
-                                <th style="width: 45%;">全年应纳税所得额</th>
-                                <th style="width: 20%;">税率(%)</th>
-                                <th style="width: 20%;">速算扣除数</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>不超过36,000元</td>
-                                <td>3</td>
-                                <td>0</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>超过36,000元至144,000元</td>
-                                <td>10</td>
-                                <td>2,520</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>超过144,000元至300,000元</td>
-                                <td>20</td>
-                                <td>16,920</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>超过300,000元至420,000元</td>
-                                <td>25</td>
-                                <td>31,920</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>超过420,000元至660,000元</td>
-                                <td>30</td>
-                                <td>52,920</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>超过660,000元至960,000元</td>
-                                <td>35</td>
-                                <td>85,920</td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>超过960,000元</td>
-                                <td>45</td>
-                                <td>181,920</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    
-                    <h5>4. 计算方法</h5>
-                    <p>本期应预扣预缴税额 = (累计预扣预缴应纳税所得额 × 预扣率 - 速算扣除数) - 累计已预扣预缴税额</p>
-                    
-                    <div class="tax-basis">
-                        注：本计算器基于2025年个税政策预测，实际执行以国家税务总局最新公告为准。
-                    </div>
-                    <div class="tax-reference">
-                        依据：国家税务总局公告2018年第61号
-                    </div>
-                </div>
-            </div>
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot"></span>烽享财税旗下企业服务子品牌</span>
+        <h1>让生意被看见<em>，</em><span class="line2">让增长<em>跑起来</em></span></h1>
+        <p class="hero-sub">从做一个能成交的官网、小程序，到让客户在搜索和 AI 里找到你，再到把门店的点餐和运营跑顺——你要的数字化，我们一次做齐。</p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn btn-primary btn-lg">免费获取方案与报价 <span class="arw">→</span></a>
+          <a href="#services" class="btn btn-ghost btn-lg">看看我们能做什么</a>
         </div>
-
-        <div id="monthInputModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title">按月输入收入金额</div>
-                    <span class="close-btn" onclick="closeMonthInputModal()">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <p>请为每个月份输入不同的收入金额（单位：元）：</p>
-                    <div class="month-inputs" id="monthInputsContainer"></div>
-                    <div class="modal-actions">
-                        <button class="btn" onclick="closeMonthInputModal()">取消</button>
-                        <button class="btn primary" onclick="applyMonthInputs()">应用并计算</button>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-trust">
+          <div class="t-item"><span class="t-num">3000+</span><span class="t-label">企业选择</span></div>
+          <span class="divider"></span>
+          <div class="t-item"><span class="t-num">16 项</span><span class="t-label">核心服务</span></div>
+          <span class="divider"></span>
+          <div class="t-item"><span class="t-num">一条龙</span><span class="t-label">工具+流量+合规</span></div>
         </div>
-
-        <footer></footer>
+      </div>
+      <div style="text-align:center">
+        <img src="images/bee-mascot.png" alt="烽享企服品牌IP" class="hero-mascot" width="420" height="460" style="margin:0 auto;filter:drop-shadow(0 20px 30px rgba(250,176,0,.25))">
+      </div>
     </div>
 
-    <script>
-        const taxBrackets = [
-            {limit: 36000, rate: 0.03, quick: 0},
-            {limit: 144000, rate: 0.10, quick: 2520},
-            {limit: 300000, rate: 0.20, quick: 16920},
-            {limit: 420000, rate: 0.25, quick: 31920},
-            {limit: 660000, rate: 0.30, quick: 52920},
-            {limit: 960000, rate: 0.35, quick: 85920},
-            {limit: Infinity, rate: 0.45, quick: 181920}
-        ];
-        
-        const monthlyBasicDeduction = 5000;
-        let monthIncomes = Array(12).fill(0);
-        const currentMonth = new Date().getMonth() + 1;
+    <!-- 双客群分流 -->
+    <div class="split-head">
+      <h3>先看看，你属于哪一类？</h3>
+      <p>不同生意，解法不同。选一个入口，直达为你准备的方案</p>
+    </div>
+    <div class="split-cards">
+      <a href="service-catering.html" class="split-card catering">
+        <div class="sc-icon"><svg width="30" height="30" style="color:#C4531A"><use href="#i-food"/></svg></div>
+        <div>
+          <span class="who">如果你是</span>
+          <h4>餐饮商家 / 门店老板</h4>
+          <ul>
+            <li>平台抽成高、客人留不住</li>
+            <li>点评评分上不去、没自然流量</li>
+            <li>想做抖音点餐、微信点餐却不知从哪开始</li>
+          </ul>
+          <span class="sc-link">进入餐饮数字化方案 <span class="arw">→</span></span>
+        </div>
+      </a>
+      <a href="service-digital.html" class="split-card biz">
+        <div class="sc-icon"><svg width="30" height="30" style="color:#1F5F51"><use href="#i-web"/></svg></div>
+        <div>
+          <span class="who">如果你是</span>
+          <h4>中小企业主 / 创业者</h4>
+          <ul>
+            <li>获客越来越贵，线上没有门面</li>
+            <li>官网、小程序想要，但怕踩坑</li>
+            <li>想用 AI 提效，却不知道怎么落地</li>
+          </ul>
+          <span class="sc-link">进入企业数字化方案 <span class="arw">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
-        const monthsGrid = document.getElementById('monthsGrid');
-        for(let i = 1; i <= 12; i++) {
-            const div = document.createElement('div');
-            div.className = 'month';
-            div.dataset.month = i;
-            div.textContent = i + '月';
-            
-            if (i === currentMonth) {
-                div.classList.add('current-month');
-            }
-            
-            div.onclick = () => div.classList.toggle('active');
-            monthsGrid.appendChild(div);
-        }
+<!-- Trust bar -->
+<section class="trustbar">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="ti"><svg class="ic" width="26" height="26" style="color:var(--primary)"><use href="#i-building"/></svg><b>烽享财税旗下品牌</b><span>广州烽享企业服务有限公司独立主体</span></div>
+      <div class="ti"><svg class="ic" width="26" height="26" style="color:var(--primary)"><use href="#i-trophy"/></svg><b>3000+ 企业选择</b><span>扎根珠三角，服务覆盖多行业</span></div>
+      <div class="ti"><svg class="ic" width="26" height="26" style="color:var(--primary)"><use href="#i-handshake"/></svg><b>工具 + 流量 + 合规</b><span>不只交付工具，更对结果负责</span></div>
+    </div>
+  </div>
+</section>
 
-        window.onload = function() {
-            const currentMonthElement = document.querySelector(`.month[data-month="${currentMonth}"]`);
-            if (currentMonthElement) {
-                currentMonthElement.classList.add('active');
-            }
-            initMonthInputs();
-        };
+<!-- Services -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="sec-head wide">
+      <span class="eyebrow">What we do</span>
+      <h2 class="nowrap-desk">5 大板块 16 项服务，覆盖<em>从创业到增长</em>的全过程</h2>
+      <p>从工商注册、办公选址，到工具搭建、流量获客——把企业全生命周期的事，交给我们一次做齐</p>
+    </div>
+    <div class="svc-grid">
+      <a href="service-digital.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-mini"/></svg></div>
+        <h3>小程序开发</h3>
+        <p>展示型、交易型、会员型小程序定制开发，从策划到上线一站式交付。</p>
+        <div class="tags"><span>定制开发</span><span>商城交易</span><span>会员系统</span></div>
+      </a>
+      <a href="service-digital.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-web"/></svg></div>
+        <h3>网站建设</h3>
+        <p>品牌官网、营销落地页，既好看又能被搜索到，让官网真正成为获客入口。</p>
+        <div class="tags"><span>品牌官网</span><span>SEO友好</span><span>响应式</span></div>
+      </a>
+      <a href="service-digital.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-ai"/></svg></div>
+        <h3>AI 应用落地</h3>
+        <p>把 AI 真正用进业务流程：智能客服、内容生成、内部效率工具，用得上才落地。</p>
+        <div class="tags"><span>智能客服</span><span>内容提效</span><span>流程自动化</span></div>
+      </a>
+      <a href="service-growth.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-geo"/></svg></div>
+        <h3>GEO 推广</h3>
+        <p>让客户在 AI 搜索里主动找到你。我们自己的官网，就是 GEO 的实践样板。</p>
+        <div class="tags"><span>AI搜索优化</span><span>内容结构化</span><span>品牌曝光</span></div>
+      </a>
+      <a href="service-growth.html" class="svc-card catering">
+        <div class="ic"><svg width="26" height="26"><use href="#i-dp"/></svg></div>
+        <h3>大众点评运营</h3>
+        <p>评分、排名、转化一起抓，把点评从"挂着"变成稳定的客流来源。</p>
+        <div class="tags"><span>评分提升</span><span>榜单优化</span><span>团购转化</span></div>
+      </a>
+      <a href="service-catering.html" class="svc-card catering">
+        <div class="ic"><svg width="26" height="26"><use href="#i-food"/></svg></div>
+        <h3>餐饮数字化</h3>
+        <p>从点餐、排队到会员复购，帮门店把流程跑顺、把数据沉淀下来。</p>
+        <div class="tags"><span>门店数字化</span><span>会员复购</span><span>数据看板</span></div>
+      </a>
+      <a href="service-catering.html" class="svc-card catering">
+        <div class="ic"><svg width="26" height="26"><use href="#i-douyin"/></svg></div>
+        <h3>抖音点餐</h3>
+        <p>打通抖音团购与到店点餐，接住短视频流量，把围观变成进店消费。</p>
+        <div class="tags"><span>团购核销</span><span>到店点餐</span><span>流量承接</span></div>
+      </a>
+      <a href="service-catering.html" class="svc-card catering">
+        <div class="ic"><svg width="26" height="26"><use href="#i-wechat"/></svg></div>
+        <h3>微信小微点餐</h3>
+        <p>低成本上线的小程序点餐方案，扫码即点，减少排队、提升翻台。</p>
+        <div class="tags"><span>扫码点餐</span><span>低成本</span><span>快速上线</span></div>
+      </a>
+      <a href="service-finance.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-license"/></svg></div>
+        <h3>工商财税</h3>
+        <p>公司/个体户注册、地址挂靠、代理记账、税务申报、商标注册与 logo 设计，开公司一件事都不落。</p>
+        <div class="tags"><span>公司注册</span><span>代理记账</span><span>商标注册</span></div>
+      </a>
+      <a href="service-finance.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-location"/></svg></div>
+        <h3>地址挂靠</h3>
+        <p>提供合规注册地址，没有实体办公场地也能快速落地公司，配合财税一站办妥。</p>
+        <div class="tags"><span>合规地址</span><span>快速落地</span><span>异常处理</span></div>
+      </a>
+      <a href="service-finance.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-chart"/></svg></div>
+        <h3>代理记账</h3>
+        <p>专业会计记账报税，按月交付报表、按时申报，帮你守住合规底线、少踩税务坑。</p>
+        <div class="tags"><span>代理记账</span><span>纳税申报</span><span>年报协助</span></div>
+      </a>
+      <a href="service-office.html" class="svc-card biz">
+        <div class="ic"><svg width="26" height="26"><use href="#i-building"/></svg></div>
+        <h3>办公选址</h3>
+        <p>专注广州，覆盖天河、琶洲、万博等核心商圈，帮你选对地址、控好成本。</p>
+        <div class="tags"><span>广州各区</span><span>核心商圈</span><span>选址匹配</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-        const defaultInput = document.getElementById('defaultIncome');
+<!-- Difference -->
+<section class="section cream" id="difference">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Why us</span>
+      <h2>为什么是烽享企服<em>？</em></h2>
+      <p>同行大多只交付"工具"或只做"流量"，我们从注册选址到增长获客，全程陪你跑完</p>
+    </div>
+    <div class="compare-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr><th class="cmp-dim">对比项</th><th class="cmp-other">其他企业服务平台 / 传统服务商</th><th class="cmp-ours">烽享企服</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cmp-dim">服务范围</td><td class="cmp-other"><i class="no">✕</i>只做单一环节：建站、代运营或记账，各管一段</td><td class="cmp-ours"><i class="yes">✓</i>5 大板块 16 项服务，注册选址 → 建站 → 获客 → 财税一站配齐</td></tr>
+          <tr><td class="cmp-dim">流量获客</td><td class="cmp-other"><i class="no">✕</i>工具交付完就结束，有没有效果看运气</td><td class="cmp-ours"><i class="yes">✓</i>自带 GEO 样板官网，交付工具，也交付获客方法</td></tr>
+          <tr><td class="cmp-dim">财税合规</td><td class="cmp-other"><i class="no">✕</i>不懂财税，方案容易踩合规的坑</td><td class="cmp-ours"><i class="yes">✓</i>背靠烽享财税 3000+ 企业服务经验，合规打底</td></tr>
+          <tr><td class="cmp-dim">服务对象</td><td class="cmp-other"><i class="no">✕</i>偏重大客户，中小企业预算和节奏没人管</td><td class="cmp-ours"><i class="yes">✓</i>专注中小企业，方案和报价匹配真实预算</td></tr>
+          <tr><td class="cmp-dim">本地服务</td><td class="cmp-other"><i class="no">✕</i>线上远程为主，想见面聊都难</td><td class="cmp-ours"><i class="yes">✓</i>扎根广州，T.I.T 创意园办公室可预约到访</td></tr>
+          <tr><td class="cmp-dim">责任主体</td><td class="cmp-other"><i class="no">✕</i>个人或工作室，合同权责不清</td><td class="cmp-ours"><i class="yes">✓</i>广州烽享企业服务有限公司独立签约、开票、交付</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diff-list diff-list-grid">
+      <div class="d-item">
+        <div class="d-num">1</div>
+        <div><h4>从注册选址到增长获客，一条龙</h4><p>注册、记账、财税合规、办公选址，到网站小程序、GEO 流量——全都能在你这里一次配齐，不用再对接好几家。</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-num">2</div>
+        <div><h4>我们自己的官网，就是 GEO 样板</h4><p>不做纸上谈兵。你在 AI 搜索里能找到我们，就是这套方法有效的证明。</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-num">3</div>
+        <div><h4>3000+ 企业的选择，扎根珠三角</h4><p>背靠烽享财税服务 3000+ 企业客户，懂中小企业的预算和节奏，不做华而不实的东西。</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-num">4</div>
+        <div><h4>独立法人主体，正规可查</h4><p>广州烽享企业服务有限公司独立签约、开票、交付，合同和权责清清楚楚。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function initMonthInputs() {
-            const container = document.getElementById('monthInputsContainer');
-            container.innerHTML = '';
-            
-            for(let i = 1; i <= 12; i++) {
-                const monthDiv = document.createElement('div');
-                monthDiv.className = 'month-input';
-                
-                const label = document.createElement('label');
-                label.textContent = i + '月收入';
-                label.htmlFor = `monthIncome${i}`;
-                
-                const inputContainer = document.createElement('div');
-                inputContainer.className = 'input-with-unit';
-                
-                const input = document.createElement('input');
-                input.type = 'number';
-                input.id = `monthIncome${i}`;
-                input.min = '0';
-                input.value = monthIncomes[i-1] || '';
-                input.placeholder = '请输入灵活就业者收入金额';
-                input.addEventListener('input', function() {
-                    updateMonthSelection(i, this.value);
-                });
-                
-                const unit = document.createElement('span');
-                unit.className = 'unit';
-                unit.textContent = '元';
-                
-                inputContainer.appendChild(input);
-                inputContainer.appendChild(unit);
-                monthDiv.appendChild(label);
-                monthDiv.appendChild(inputContainer);
-                container.appendChild(monthDiv);
-            }
-        }
+<!-- Cases -->
+<section class="section" id="cases">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Cases</span>
+      <h2>看得见的<em>结果</em></h2>
+      <p>数字会说话。以下是部分客户合作后的真实变化</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-top"><span class="tag">餐饮 · 大众点评</span><h4>某连锁粤菜馆</h4></div>
+        <div class="case-body">
+          <div class="case-metric"><b>3.8→4.7</b><span>点评评分提升</span></div>
+          <p>接手点评运营 3 个月，评分从 3.8 升到 4.7，团购核销率翻倍，月到店客流明显回升。</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-top"><span class="tag">餐饮 · 抖音点餐</span><h4>某连锁茶饮品牌</h4></div>
+        <div class="case-body">
+          <div class="case-metric"><b>+40%</b><span>到店客流提升</span></div>
+          <p>打通抖音团购与到店点餐，把短视频流量接进门店，团购核销率显著提升。</p>
+        </div>
+      </div>
+      <a href="#quote" class="case-card">
+        <div class="case-top"><span class="tag">企业 · GEO 推广</span><h4>某 B2B 制造企业</h4></div>
+        <div class="case-body">
+          <div class="case-metric"><b>3 倍</b><span>AI 搜索曝光增长</span></div>
+          <p>完成品牌信息结构化改造后，在主流 AI 搜索中的品牌提及率明显提升，主动咨询变多。</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="#quote" class="btn btn-ghost">查看完整客户案例 <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
 
-        function updateMonthSelection(month, value) {
-            const monthCell = document.querySelector(`.month[data-month='${month}']`);
-            const numericValue = Number(value);
-            
-            if (!isNaN(numericValue) && numericValue > 0) {
-                monthCell.classList.add('active');
-            } else {
-                monthCell.classList.remove('active');
-            }
-        }
+<!-- Process -->
+<section class="section soft" id="process">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">How we work</span>
+      <h2>5 步走完，<em>合作很简单</em></h2>
+      <p>流程透明，每一步你都知道在做什么、要花多少钱</p>
+    </div>
+    <div class="process-grid">
+      <div class="step"><div class="sn">1</div><h4>免费沟通</h4><p>说说你的生意和目前卡在哪</p></div>
+      <div class="step"><div class="sn">2</div><h4>需求诊断</h4><p>我们分析现状，找准突破口</p></div>
+      <div class="d-step step"><div class="sn">3</div><h4>方案报价</h4><p>给出方案、交付清单和报价</p></div>
+      <div class="step"><div class="sn">4</div><h4>开发交付</h4><p>按节点推进，随时同步进度</p></div>
+      <div class="step"><div class="sn">5</div><h4>上线陪跑</h4><p>上线不是结束，持续优化效果</p></div>
+    </div>
+  </div>
+</section>
 
-        function startCalc() {
-            const def = Number(defaultInput.value) || 0;
-            const months = [];
-            
-            let hasActiveMonth = false;
-            for(let i = 1; i <= 12; i++) {
-                const cell = document.querySelector(`.month[data-month='${i}']`);
-                const isActive = cell.classList.contains('active');
-                if (isActive) hasActiveMonth = true;
-                
-                const income = monthIncomes[i-1] > 0 ? monthIncomes[i-1] : 
-                              (isActive ? def : 0);
-                
-                months.push({
-                    month: i, 
-                    active: isActive, 
-                    income: income
-                });
-            }
+<!-- CTA / Lead form -->
+<section class="cta-sec" id="quote">
+  <div class="container">
+    <div class="cta-grid cta-stack">
+      <div class="cta-copy">
+        <h2>说说你的需求<em>，</em><br>我们免费给你<em>一份方案</em></h2>
+        <p>不用先花钱，先聊清楚你的问题。我们会在 1 个工作日内联系你，给一份针对性的思路和报价参考，合适再合作。</p>
+        <ul class="cta-benefits">
+          <li>免费需求诊断，不套路</li>
+          <li>1 个工作日内响应</li>
+          <li>留信息只用做方案沟通，绝不骚扰</li>
+        </ul>
+      </div>
+      <div class="lead-form tform-card">
+        <div class="tform-panel">
+          <div class="tform-head">
+            <span class="tform-badge">腾讯问卷 · 4 个小问题</span>
+            <h3>免费获取方案与报价</h3>
+            <p>约 30 秒填完，顾问会在 1 个工作日内联系你，免费给一份针对性方案和报价参考，不合适也没关系。</p>
+          </div>
+          <ul class="tform-fields">
+            <li><i>01</i><div><b>怎么称呼您</b><span>您的称呼，方便顾问称呼</span></div><em>必填</em></li>
+            <li><i>02</i><div><b>联系电话</b><span>手机号或微信号</span></div><em>必填</em></li>
+            <li><i>03</i><div><b>想了解的服务</b><span>小程序 / 网站 / GEO / 工商财税 / 选址等</span></div><em>必填</em></li>
+            <li><i>04</i><div><b>简单说说需求</b><span>所在城市或行业、想解决的问题、大概预算</span></div><em class="opt">选填</em></li>
+          </ul>
+          <div class="tform-actions">
+            <div class="tform-btns">
+              <a class="btn btn-primary btn-lg" href="https://wj.qq.com/s2/29097147/mkk0" target="_blank" rel="noopener">立即填写需求 <span class="arw">→</span></a>
+              <span class="tform-note">点击在新窗口打开腾讯问卷，填完自动提交</span>
+            </div>
+            <div class="tform-qr">
+              <img src="images/survey-qr.png" alt="腾讯问卷二维码（手机扫码填写）" width="112" height="112">
+              <span>手机扫一扫<br>直接填写</span>
+            </div>
+          </div>
+          <p class="tform-tip">我们承诺：您的信息仅用于本次方案沟通，不会外泄或用于骚扰电话。 表单由腾讯问卷提供。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            if (!hasActiveMonth) {
-                alert('请至少选择一个月份！');
-                return;
-            }
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fb-logo"><img src="images/bee-mascot-sm.png" alt="" width="42" height="46"><b>烽享企服</b></div>
+        <p>烽享财税旗下企业服务子品牌，覆盖小程序、网站、GEO 推广、餐饮数字化、工商财税与广州办公选址，3000+ 企业的选择。</p>
+        <p style="color:#6E7787">广州烽享企业服务有限公司 · 独立法人主体</p>
+      </div>
+      <div class="footer-col">
+        <h5>数字与增长</h5>
+        <a href="service-digital.html">小程序 · 网站</a><a href="service-growth.html">GEO 推广</a><a href="service-growth.html">大众点评运营</a><a href="service-catering.html">餐饮数字化</a>
+      </div>
+      <div class="footer-col">
+        <h5>工商财税</h5>
+        <a href="service-finance.html">公司/个体户注册</a><a href="service-finance.html">地址挂靠</a><a href="service-finance.html">代理记账</a><a href="service-finance.html">商标注册</a>
+      </div>
+      <div class="footer-col">
+        <h5>办公选址</h5>
+        <a href="service-office.html">广州各区选址</a><a href="service-office.html">核心商圈推荐</a><a href="service-office.html">注册地址匹配</a>
+      </div>
+      <div class="footer-col">
+        <h5>关于我们</h5>
+        <a href="cases.html">客户案例</a><a href="about.html">关于烽享企服</a><a href="contact.html">联系我们</a><a href="https://www.fengxiangld.cn/">烽享财税主站</a>
+      </div>
+    </div>
+    <div class="footer-contact"><span>地址：广州市海珠区新港中路 397 号 T.I.T 创意园自编 3-9 号</span><span>邮箱：<a href="mailto:market@fengxiangtax.com">market@fengxiangtax.com</a></span></div>
+    <div class="footer-bottom">
+      <p>© 2026 烽享企服 · 广州烽享企业服务有限公司　|　粤ICP备待补充号　|　<a href="#">隐私政策</a></p>
+    </div>
+  </div>
+</footer>
 
-            let cumulativeIncome = 0, cumulativeTaxPaid = 0, monthsContinuous = 0;
-            const rows = [];
-
-            for(let i = 0; i < 12; i++) {
-                const m = months[i];
-                if(!m.active || m.income <= 0) { 
-                    rows.push({
-                        month: m.month, 
-                        income: 0, 
-                        currentTax: 0, 
-                        after: 0, 
-                        rate: '0%',
-                        hasIncome: false
-                    }); 
-                    monthsContinuous = 0;
-                    continue; 
-                }
-
-                monthsContinuous++;
-                cumulativeIncome += m.income;
-                const cumulativeExpense = cumulativeIncome * 0.2;
-                const cumulativeDeduction = monthlyBasicDeduction * monthsContinuous;
-                let taxable = cumulativeIncome - cumulativeExpense - cumulativeDeduction;
-                if(taxable < 0) taxable = 0;
-
-                const bracket = taxBrackets.find(b => taxable <= b.limit);
-                const cumulativeTax = taxable * bracket.rate - bracket.quick;
-                const currentTax = cumulativeTax - cumulativeTaxPaid;
-                cumulativeTaxPaid = cumulativeTax;
-
-                const after = m.income - currentTax;
-                const rate = m.income > 0 ? ((currentTax / m.income) * 100).toFixed(2) + '%' : '0%';
-
-                rows.push({
-                    month: m.month, 
-                    income: m.income, 
-                    currentTax: currentTax, 
-                    after: after, 
-                    rate: rate,
-                    hasIncome: true
-                });
-            }
-
-            displayResults(rows);
-        }
-
-        function displayResults(rows) {
-            const tbody = document.querySelector('#resultTable tbody');
-            tbody.innerHTML = '';
-            
-            let totalIncome = 0, totalTax = 0, totalAfter = 0;
-            
-            rows.forEach(r => {
-                const tr = document.createElement('tr');
-                if(r.hasIncome) tr.classList.add('has-income');
-                
-                const incomeStr = r.income.toFixed(2);
-                const taxStr = r.currentTax.toFixed(2);
-                const afterStr = r.after.toFixed(2);
-                
-                tr.innerHTML = `<td>${r.month}月</td>
-                               <td>${incomeStr}</td>
-                               <td>${taxStr}</td>
-                               <td>${afterStr}</td>
-                               <td>${r.rate}</td>`;
-                tbody.appendChild(tr);
-                
-                totalIncome += r.income;
-                totalTax += r.currentTax;
-                totalAfter += r.after;
-            });
-            
-            document.getElementById('totalPre').textContent = totalIncome.toFixed(2);
-            document.getElementById('totalTax').textContent = totalTax.toFixed(2);
-            document.getElementById('totalAfter').textContent = totalAfter.toFixed(2);
-            
-            const taxRate = totalIncome > 0 ? ((totalTax / totalIncome) * 100).toFixed(2) + '%' : '0%';
-            document.getElementById('totalRate').textContent = taxRate;
-            
-            document.getElementById('resultPanel').style.display = 'block';
-        }
-
-        function clearAll() {
-            monthIncomes = Array(12).fill(0);
-            defaultInput.value = '10000';
-            
-            document.querySelectorAll('.month').forEach(m => m.classList.remove('active'));
-            
-            const currentMonthElement = document.querySelector(`.month[data-month="${currentMonth}"]`);
-            if (currentMonthElement) {
-                currentMonthElement.classList.add('active');
-            }
-            
-            document.getElementById('resultPanel').style.display = 'none';
-        }
-
-        function selectAll() {
-            document.querySelectorAll('.month').forEach(m => m.classList.add('active'));
-        }
-
-        function openMonthInputModal() {
-            initMonthInputs();
-            document.getElementById('monthInputModal').style.display = 'block';
-        }
-
-        function closeMonthInputModal() {
-            document.getElementById('monthInputModal').style.display = 'none';
-        }
-
-        function applyMonthInputs() {
-            for(let i = 1; i <= 12; i++) {
-                const input = document.getElementById(`monthIncome${i}`);
-                const value = Number(input.value) || 0;
-                monthIncomes[i-1] = value;
-                updateMonthSelection(i, value);
-            }
-            closeMonthInputModal();
-            startCalc();
-        }
-
-        function openTaxInfo() {
-            document.getElementById('taxInfoModal').style.display = 'block';
-        }
-
-        function closeTaxInfo() {
-            document.getElementById('taxInfoModal').style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const taxModal = document.getElementById('taxInfoModal');
-            const monthModal = document.getElementById('monthInputModal');
-            
-            if (event.target == taxModal) {
-                taxModal.style.display = "none";
-            }
-            if (event.target == monthModal) {
-                monthModal.style.display = "none";
-            }
-        }
-    </script>
+<script>
+  // 移动端菜单
+  var mt = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  if (mt && nav) {
+    mt.addEventListener('click', function () { nav.classList.toggle('mobile-open'); });
+  }
+  // 留资入口：腾讯问卷卡片（新窗口/扫码填写），无需前端提交脚本
+</script>
 </body>
 </html>
