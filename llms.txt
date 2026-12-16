@@ -3,7 +3,7 @@
 > 烽享财税旗下企业服务子品牌（广州烽享企业服务有限公司），专注中小企业的数字化与增长，提供小程序开发、网站建设、GEO推广、餐饮数字化、工商财税（公司注册/代理记账/商标注册）与广州办公选址，3000+企业的选择。
 
 ## 核心服务
-- [小程序开发](https://www.fengxiangld.com/service-miniprogram.html): 展示型、交易型、会员型小程序定制开发，从策划到上线一条龙，交付了就能用
+- [小程序开发](https://www.fengxiangld.com/service-miniprogram.html): 展示型、交易型、会员型小程序定制开发，从策划到上线一站式省心服务，交付了就能用
 - [网站建设](https://www.fengxiangld.com/service-website.html): 品牌官网与营销落地页，按SEO和GEO规则搭建，让官网成为获客入口
 - [AI应用落地](https://www.fengxiangld.com/service-ai.html): 智能客服、内容生成、内部知识库、流程自动化，不追概念只上真正用得上的
 - [GEO推广](https://www.fengxiangld.com/service-geo.html): 让品牌在AI搜索里被找到、被引用，官网自身即为GEO实践样板
